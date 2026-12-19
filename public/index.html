@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Um espaço simples para conversar com o GitHub Copilot."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Copilot Search</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Copilot Search, início">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>copilot<span class="brand-light"> search</span></span>
+        </a>
+        <nav class="top-links" aria-label="Links úteis">
+          <a href="https://github.com/features/copilot" target="_blank" rel="noreferrer">Sobre o Copilot</a>
+          <a href="https://github.com/microsoft/copilot-sdk" target="_blank" rel="noreferrer">SDK</a>
+          <button class="avatar" id="new-chat-top" type="button" aria-label="Iniciar nova conversa">+</button>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+          <div class="wordmark" aria-hidden="true">
+            <span class="wordmark-text">copilot</span>
+            <span class="wordmark-spark">✳</span>
+          </div>
+          <h1 id="welcome-title">Uma boa pergunta muda tudo.</h1>
+          <p class="welcome-copy">Converse, explore ideias e chegue mais longe com o GitHub Copilot.</p>
+        </section>
+
+        <section class="conversation is-hidden" id="conversation" aria-label="Conversa" aria-live="polite"></section>
+
+        <section class="composer-wrap" aria-label="Enviar uma pergunta">
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="prompt">Digite sua pergunta</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="1"
+              maxlength="2000"
+              placeholder="Pergunte qualquer coisa"
+              autocomplete="off"
+              required
+            ></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint">Respostas geradas por IA podem conter erros.</span>
+              <div class="composer-actions">
+                <span class="char-count" id="char-count" aria-live="polite">0 / 2.000</span>
+                <button class="send-button" id="send-button" type="submit" aria-label="Enviar pergunta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0L6 11m6-6 6 6" /></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="privacy-note">Usa sua autenticação do Copilot localmente. Suas conversas não ficam salvas.</p>
+        </section>
+
+        <section class="suggestions" id="suggestions" aria-label="Sugestões de perguntas">
+          <button class="suggestion" type="button" data-prompt="Explique inteligência artificial de forma simples">
+            <span class="suggestion-icon violet">✦</span>
+            <span>Explique IA de forma simples</span>
+            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="suggestion" type="button" data-prompt="Me ajude a organizar uma rotina de estudos">
+            <span class="suggestion-icon orange">◷</span>
+            <span>Organize meus estudos</span>
+            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="suggestion" type="button" data-prompt="Dê ideias para um jantar rápido e vegetariano">
+            <span class="suggestion-icon green">❋</span>
+            <span>Ideias para o jantar</span>
+            <span class="suggestion-arrow" aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Uma interface experimental para o GitHub Copilot</span>
+        <span class="footer-note">Não afiliado ao Google</span>
+      </footer>
+    </div>
+    <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+  </body>
+</html>
